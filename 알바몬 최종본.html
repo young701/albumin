@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 전국 알바 능력 고사 | Premium Presentation</title>
+    
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. PREMIUM GLOBAL & EFFECTS
+        ========================================== */
+        :root {
+            --mon-orange: #FF5722; 
+            --mon-yellow: #FFD600; 
+            --bg-base: #050507;    
+            --glass-bg: rgba(255, 255, 255, 0.03); 
+            --glass-border: rgba(255, 255, 255, 0.08); 
+            --text-main: #FFFFFF;
+            --text-sub: #9EA3B0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Pretendard', sans-serif; background-color: var(--bg-base); color: var(--text-main); overflow: hidden; }
+
+        /* 🎥 유기적으로 움직이는 배경 모션 */
+        .mesh-gradient {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(at 0% 0%, rgba(255, 87, 34, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 214, 0, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(255, 87, 34, 0.05) 0px, transparent 50%);
+            filter: blur(80px); z-index: 0; animation: meshMove 20s ease infinite alternate;
+        }
+        @keyframes meshMove { 0% { transform: scale(1); } 100% { transform: scale(1.2) rotate(5deg); } }
+
+        /* 텍스트 배경 데코 */
+        .bg-text-stroke {
+            position: absolute; top: 5%; right: -2%; font-size: 15vw; font-family: 'Black Han Sans', sans-serif;
+            color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.03);
+            z-index: 0; pointer-events: none; white-space: nowrap; transition: transform 0.5s ease-out;
+        }
+
+        .presentation { width: 100vw; height: 100vh; position: relative; z-index: 1; perspective: 2000px; }
+        
+        .slide {
+            position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+            padding: 80px 10%; opacity: 0; visibility: hidden; 
+            transform: rotateX(10deg) translateZ(-150px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .slide.active { opacity: 1; visibility: visible; transform: rotateX(0deg) translateZ(0); z-index: 10; }
+
+        /* 🚀 텍스트 시퀀스 애니메이션 */
+        .reveal-wrap { overflow: hidden; display: block; margin-bottom: 5px; }
+        .slide h1 { font-size: 6rem; font-weight: 900; line-height: 1.1; letter-spacing: -3px; transform: translateY(110%); transition: transform 0.8s; margin-bottom: 20px; }
+        .slide h2 { font-size: 3.5rem; font-weight: 800; line-height: 1.3; letter-spacing: -2px; transform: translateY(110%); transition: transform 0.8s; margin-bottom: 10px; }
+        .slide p.desc { font-size: 1.8rem; color: var(--text-sub); font-weight: 500; transform: translateY(30px); opacity: 0; transition: all 0.8s; max-width: 900px; word-break: keep-all; line-height: 1.5; }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, var(--mon-orange), var(--mon-yellow), var(--mon-orange));
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        .slide.active h1, .slide.active h2 { transform: translateY(0); transition-delay: 0.1s; }
+        .slide.active p.desc { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+        .slide.active .glass-card { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+        /* 💎 부유하는 글래스모피즘 카드 */
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); 
+            border: 1px solid var(--glass-border); border-radius: 28px; padding: 40px 50px;
+            width: 100%; max-width: 1100px; margin-top: 30px; opacity: 0; transform: translateY(40px); transition: all 0.8s;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5); animation: floatCard 6s ease-in-out infinite;
+        }
+        @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .list-item { font-size: 1.6rem; color: #E0E0E0; margin-bottom: 22px; display: flex; align-items: flex-start; line-height: 1.5; word-break: keep-all;}
+        .list-item:last-child { margin-bottom: 0; }
+        
+        /* 💡 수정된 부분: 라벨(노란 텍스트) 줄바꿈 방지 및 넓이 고정 */
+        .list-item b { 
+            color: var(--mon-yellow); 
+            margin-right: 15px; 
+            font-weight: 900; 
+            min-width: 140px; /* 넓이를 충분히 확보 */
+            font-size: 1.4rem; 
+            padding-top: 3px;
+            white-space: nowrap; /* 한 줄로 고정 (줄바꿈 금지) */
+            flex-shrink: 0; /* 컨테이너가 좁아져도 라벨 사이즈 유지 */
+        }
+
+        /* 📱 프로토타입 구역 */
+        .proto-layout { display: flex; align-items: center; justify-content: space-between; gap: 60px; width: 100%; height: 75vh;}
+        .proto-info { flex: 1; }
+        .mockup-wrapper {
+            position: relative; width: 360px; height: 720px; flex-shrink: 0;
+            border-radius: 50px; background: #000; border: 12px solid #1a1a1a;
+            box-shadow: 0 0 80px rgba(255, 87, 34, 0.2); overflow: hidden;
+        }
+        #sim-iframe { width: 100%; height: 100%; border: none; border-radius: 38px; background: #000;}
+
+        /* 🏁 리스펙트 하단 메시지 & 네비게이션 */
+        .respect-footer {
+            position: fixed; bottom: 30px; left: 10%; font-size: 1rem; font-weight: 700;
+            color: var(--mon-orange); letter-spacing: 3px; opacity: 0.8; z-index: 100;
+        }
+        .nav-hint { position: fixed; bottom: 30px; right: 10%; font-size: 0.9rem; color: #666; letter-spacing: 2px; font-weight: 700; z-index: 100; text-transform: uppercase;}
+        .progress-track { position: fixed; bottom: 0; left: 0; width: 100%; height: 5px; background: rgba(255,255,255,0.05); z-index: 1000;}
+        .progress-fill { height: 100%; background: var(--mon-orange); width: 0%; transition: width 0.4s ease-out; }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-gradient"></div>
+    <div class="bg-text-stroke" id="kinetic-bg">ALBAMON</div>
+    <div class="respect-footer">RESPECT IS THE NEW STANDARD</div>
+    <div class="nav-hint">Click or Arrows to Navigate</div>
+    
+    <div class="presentation" id="presentation">
+        
+        <section class="slide active">
+            <div class="reveal-wrap"><h1 class="text-gradient">2026 <br>전국 알바 능력 고사</h1></div>
+            <p class="desc" style="color: white; font-weight: 700; font-size: 2.2rem;">막연한 두려움을 확신으로 바꾸는 <br>인앱 리스펙트 익스피리언스</p>
+            <p class="desc" style="margin-top: 40px; font-size: 1.3rem; letter-spacing: 3px; color: var(--mon-orange); font-weight: 900;">COMMUNICATION STRATEGY</p>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>1. 첫 번째 장벽 : <br><span class="text-gradient">'막연한 두려움'</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[진입 장벽]</b><span>생애 첫 사회생활로 마주하는 알바 현장은 1925 세대에게 미지의 공포입니다.</span></div>
+                <div class="list-item"><b>[심리적 압박]</b><span>"포스기에서 실수하면 어떡하지?", "진상 손님이 욕하면?" 등 통제 불가능한 변수에 대한 불안.</span></div>
+                <div class="list-item"><b>[핵심 문제]</b><span>이러한 미지의 세계에 대한 거대한 공포가 알바 구직 시도 자체를 망설이게 만드는 근본적인 허들입니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>2. 두 번째 장벽 : <br><span class="text-gradient">'사회적 편견'</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[낡은 프레임]</b><span>사회 기저에 깔린 "알바 그거 걍 아무나 하는 거 아냐?"라는 뉘앙스의 낮은 인식.</span></div>
+                <div class="list-item"><b>[자존감 위축]</b><span>타겟 스스로도 알바를 '단순 노무'로 후려치기 때문에, 첫 사회생활의 효능감이 떨어집니다.</span></div>
+                <div class="list-item"><b>[근본적 해결]</b><span>단순한 위로나 응원 문구만으로는 깨어지지 않는 견고한 인식의 벽을 '전문성'으로 부숴야 합니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>3. 세 번째 장벽 : <br><span class="text-gradient">'인정 욕구'</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[Z세대 특성]</b><span>무의미한 줄 세우기는 거부하지만, 남보다 낫다는 것을 '객관적 데이터'로 확인받고 싶어 하는 세대.</span></div>
+                <div class="list-item"><b>[성적표 부재]</b><span>뛰어난 멘탈과 대처 능력을 가졌음에도, 알바 시장에는 내 능력을 공식적으로 뽐낼 '지표'가 없습니다.</span></div>
+                <div class="list-item"><b>[랭킹 본능]</b><span>이 인정 욕구와 랭킹 경쟁 본능을 자극하여 알바 구직 프로세스와 연결할 강력한 고리가 필요합니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide" style="align-items: center; text-align: center;">
+            <p class="desc" style="color: var(--mon-orange); font-size: 1.4rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 10px; margin-top:0;">OUR SOLUTION</p>
+            <div class="reveal-wrap"><h1 class="text-gradient" style="font-size: 5.5rem; margin-bottom: 40px;">전국 알바 능력 고사</h1></div>
+            <div class="glass-card" style="border-top: 4px solid var(--mon-orange);">
+                <p style="font-size: 2.2rem; font-weight: 800; line-height: 1.5; color: var(--text-main);">
+                    알바몬 앱 내에서 1925 세대가 직접 몰입하는<br>초밀착 리얼리티 시뮬레이션 캠페인
+                </p>
+                <p style="font-size: 1.4rem; color: var(--text-sub); margin-top: 25px; line-height: 1.5;">뻔한 텍스트 문답이 아닙니다. 알바 현장의 '매운맛'을 게임처럼 미리 겪는 진짜 업무 평가입니다.</p>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>두려움 해결 ➡️ <br><span class="text-gradient">"자신감의 예방접종"</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[POV 시점]</b><span>지루한 텍스트 퀴즈를 탈피. 1인칭 시점(POV)의 생생한 돌발 상황을 시각화합니다.</span></div>
+                <div class="list-item"><b>[공략 가능]</b><span>진상 손님의 반말, 피크타임 주문 폭주 등 딜레마 상황을 퀘스트처럼 미리 겪으며 공략법을 배웁니다.</span></div>
+                <div class="list-item"><b>[인식 전환]</b><span>"아, 이렇게 대처하면 되는구나"라는 자신감을 심어주어 구직에 대한 막연한 공포를 예방접종합니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>인식 전환 ➡️ <br><span class="text-gradient">"전문가적 리스펙트"</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[고난도 설계]</b><span>단순 노무가 아닌, 피지컬과 멘탈을 다 갈아 넣어야 하는 극강의 난이도로 시뮬레이션을 설계합니다.</span></div>
+                <div class="list-item"><b>[자발적 체득]</b><span>테스트를 마친 유저의 입에서 "와, 알바 아무나 하는 게 아니네"라는 소리가 자발적으로 나오게 유도합니다.</span></div>
+                <div class="list-item"><b>[진짜 존중]</b><span>말로만 외치는 슬로건이 아닌, 압도적인 경험과 난이도로 증명하는 '진짜 리스펙트'를 이끌어냅니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="proto-layout">
+                <div class="proto-info">
+                    <div class="reveal-wrap"><h2>인증 및 연동 ➡️ <br><span class="text-gradient">"이력서 공식 스펙"</span></h2></div>
+                    <p class="desc" style="margin-bottom: 20px;">
+                        단순히 결과 화면을 인스타에 공유하고 끝나는 이벤트가 아닙니다.
+                    </p>
+                    <p class="desc" style="margin-top: 0; margin-bottom: 40px; color: var(--text-main); font-weight: 700;">
+                        고득점 성적표는 알바몬 앱 내 본인의 프로필(이력서)에 <br>
+                        '공식 뱃지' 형태로 영구적으로 박제되어 뽐낼 수 있습니다.
+                    </p>
+                    <div style="background: rgba(255,87,34,0.1); padding: 25px; border-radius: 16px; border: 1px solid rgba(255,87,34,0.3);">
+                        <p style="font-size: 1.2rem; color: var(--mon-yellow); font-weight: 800; margin-bottom: 5px;">🔥 라이브 프로토타입 시연</p>
+                        <p style="font-size: 1.1rem; color: #ccc; line-height: 1.4;">우측 모바일 화면 안을 마우스로 클릭하여<br>실제 4대 업종 시뮬레이션을 꽉 찬 화면으로 체험해 보세요.</p>
+                    </div>
+                </div>
+                <div class="mockup-wrapper">
+                    <iframe id="sim-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="reveal-wrap"><h2>기대 효과 : <br><span class="text-gradient">플랫폼 생태계 혁신</span></h2></div>
+            <div class="glass-card">
+                <div class="list-item"><b>[트래픽 폭발]</b><span>테스트 결과의 SNS 랭킹 경쟁을 통해 타겟 유저들의 자발적인 앱 유입 및 체류시간이 극대화됩니다.</span></div>
+                <div class="list-item"><b>[이력서 스펙]</b><span>단순 구인구직 게시판을 넘어, 나의 첫 사회생활 역량(일머리)을 데이터로 증명하는 플랫폼으로 진화합니다.</span></div>
+                <div class="list-item"><b>[B2B 만족도]</b><span>사장님들은 이력서의 '뱃지'를 확인하여 업무 특성에 맞는 인재를 신뢰하고 리스펙트하며 채용할 수 있습니다.</span></div>
+            </div>
+        </section>
+
+        <section class="slide" style="align-items: center; text-align: center;">
+            <div class="reveal-wrap"><h1 class="text-gradient" style="font-size: 7.5rem; margin-bottom: 30px;">RESPECT IS REAL</h1></div>
+            <p style="font-size: 2.2rem; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">나의 첫 사회생활 역량을 증명하는 플랫폼, 알바몬.</p>
+            <p style="font-size: 1.8rem; font-weight: 500; color: var(--text-sub);">모든 알바가 리스펙트 받는 그날까지.</p>
+        </section>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+
+    <textarea id="user-raw-html" style="display: none;">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026 전국 알바 능력 고사 | 알바몬</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+:root {
+  --or: #ff6d12; --re: #ff5548; --ye: #fbb71e; --bk: #000; --wh: #fff;
+  --g1: #0e0e0e; --g2: #181818; --g3: #252525; --g4: #3a3a3a; --mt: #777;
+  --gr: #00e676; --or-dk: #e65100;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:var(--bk);color:var(--wh);
+  font-family:'Noto Sans KR',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── SCREENS ── */
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;
+  transition:opacity .4s ease,transform .4s cubic-bezier(.22,1,.36,1);transform:translateY(18px)}
+.scr.on{opacity:1;pointer-events:all;transform:translateY(0)}
+
+/* ── TOPBAR ── */
+#tb{position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:var(--re);display:flex;align-items:center;gap:8px;
+  padding:5px 14px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.ld{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.1}}
+#tb-ct{margin-left:auto}
+
+/* scan lines */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background:repeating-linear-gradient(transparent 0,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px)}
+
+#sra{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ══════════════════════════════════
+   S0 — INTRO
+══════════════════════════════════ */
+#s0{justify-content:flex-start;padding-top:48px;background:var(--bk);position:relative}
+#s0::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image: linear-gradient(rgba(255,109,18,.05) 1px,transparent 1px), linear-gradient(90deg,rgba(255,109,18,.05) 1px,transparent 1px);
+  background-size:28px 28px; animation:gridPan 20s linear infinite}
+@keyframes gridPan{from{background-position:0 0}to{background-position:28px 28px}}
+#s0::after{content:'';position:absolute;top:0;right:0;width:160px;height:100%;
+  background:linear-gradient(135deg,transparent 50%,rgba(255,109,18,.04) 50%);pointer-events:none}
+
+.i-wrap{display:flex;flex-direction:column;align-items:center;padding:20px 20px 80px; position:relative;z-index:1;width:100%;max-width:420px}
+.i-logo{background:var(--or);color:var(--wh);font-family:'Black Han Sans',sans-serif;
+  font-size:17px;letter-spacing:.06em;padding:5px 18px;display:inline-block;
+  margin-bottom:28px;position:relative; animation:floatY 3.2s ease-in-out infinite}
+.i-logo::after{content:'';position:absolute;bottom:-4px;left:4px;right:-4px;top:4px; background:rgba(255,109,18,.25);z-index:-1}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.i-yr{font-family:'Black Han Sans',sans-serif; font-size:clamp(64px,20vw,100px);line-height:.9;color:var(--or); letter-spacing:-4px;animation:fadeUp .5s ease both}
+.i-ttl{font-family:'Black Han Sans',sans-serif; font-size:clamp(30px,9vw,44px);line-height:1.1;color:var(--wh); text-align:center;animation:fadeUp .6s .08s ease both;margin-bottom:6px}
+.i-sub{font-size:10px;font-weight:900;color:var(--mt);letter-spacing:.3em; text-transform:uppercase;animation:fadeUp .6s .16s ease both;margin-bottom:28px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;width:100%; background:var(--g3);border:1px solid var(--g3);margin-bottom:20px; animation:fadeUp .6s .24s ease both}
+.sc{background:var(--g1);padding:14px 8px;text-align:center;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--or)}
+.sn{font-family:'Black Han Sans',sans-serif;font-size:20px;color:var(--ye)}
+.sl{font-size:9px;color:var(--mt);margin-top:3px;letter-spacing:.06em}
+
+.ht{font-size:11px;font-weight:900;color:var(--or);letter-spacing:.03em; text-align:center;line-height:2.2;margin-bottom:28px; animation:fadeUp .6s .32s ease both}
+.cta{background:var(--or);color:var(--wh);border:none; font-family:'Black Han Sans',sans-serif;font-size:18px; padding:16px 44px;cursor:pointer;letter-spacing:.1em; clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%); position:relative;overflow:hidden; animation:fadeUp .6s .4s ease both;transition:transform .15s}
+.cta::before{content:'';position:absolute;inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent); transform:translateX(-100%);transition:transform .45s ease}
+.cta:hover{transform:scale(1.05)} .cta:hover::before{transform:translateX(100%)} .cta:active{transform:scale(.96)}
+.cta:focus-visible{outline:3px solid var(--ye);outline-offset:4px}
+.corner{position:absolute;bottom:28px;right:18px;display:flex;flex-direction:column; gap:4px;align-items:flex-end}
+.cl{height:2px;background:var(--or);opacity:.35}
+
+/* ══════════════════════════════════
+   S1 — GENRE SELECT
+══════════════════════════════════ */
+#s1{padding-top:48px;background:var(--bk)}
+.sec-hd{width:100%;max-width:420px; display:flex;align-items:flex-end;justify-content:space-between;padding:18px 16px 10px}
+.sec-ttl{font-family:'Black Han Sans',sans-serif;font-size:22px;line-height:1.2}
+.sec-step{font-size:10px;font-weight:900;color:var(--or);letter-spacing:.2em}
+.genre-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px; width:100%;max-width:420px;padding:0 16px 90px}
+.gc{background:var(--g2);border:2px solid var(--g3); padding:20px 16px;cursor:pointer;text-align:left;color:var(--wh); position:relative;overflow:hidden;transition:border-color .15s,transform .15s; display:flex;flex-direction:column}
+.gc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px; background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.gc:hover{border-color:var(--or);transform:translateY(-3px)} .gc:hover::after{transform:scaleX(1)}
+.gc.sel{border-color:var(--or);background:rgba(255,109,18,.07)} .gc.sel::after{transform:scaleX(1)}
+.gc:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.gc[data-g="cafe"] .gc-top{background:var(--or)} .gc[data-g="retail"] .gc-top{background:var(--gr)}
+.gc[data-g="food"] .gc-top{background:var(--re)} .gc[data-g="delivery"] .gc-top{background:var(--ye)}
+.gc-top{height:3px;position:absolute;top:0;left:0;right:0}
+.gc-em{font-size:38px;margin-bottom:10px;display:block}
+.gc-name{font-family:'Black Han Sans',sans-serif;font-size:16px;color:var(--wh)}
+.gc-desc{font-size:10px;color:var(--mt);margin-top:4px;line-height:1.5}
+.diff{display:inline-block;margin-top:8px;font-size:9px;font-weight:900; letter-spacing:.12em;padding:2px 7px;border:1px solid}
+.easy{color:var(--gr);border-color:var(--gr)} .mid {color:var(--ye);border-color:var(--ye)} .hard{color:var(--re);border-color:var(--re)}
+.qp{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.qp-tag{font-size:8px;font-weight:900;letter-spacing:.06em; padding:2px 5px;background:rgba(255,255,255,.06);color:var(--mt);border-radius:2px}
+.bbar{position:fixed;bottom:0;left:0;right:0;background:var(--g1); border-top:1px solid var(--g3);padding:12px 16px;display:flex;justify-content:center;z-index:100}
+
+/* ══════════════════════════════════
+   S2 — TICKET
+══════════════════════════════════ */
+#s2{padding-top:48px;background:#0d0d0d}
+.tk-wrap{width:100%;max-width:400px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tk-lbl{font-size:10px;font-weight:900;letter-spacing:.3em;color:var(--or);text-transform:uppercase}
+.ticket{background:var(--wh);color:var(--bk);border:3px solid var(--bk); position:relative;overflow:hidden; box-shadow:7px 7px 0 var(--or),14px 14px 0 rgba(255,109,18,.18); animation:tkIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes tkIn{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.tk-stripe{height:10px;background:var(--or)} .tk-body{padding:20px}
+.tk-off{font-size:9px;font-weight:900;letter-spacing:.28em; color:var(--or-dk);border:2px solid var(--or-dk); display:inline-block;padding:2px 8px;margin-bottom:14px}
+.tk-main{font-family:'Black Han Sans',sans-serif;font-size:24px;line-height:1.2; color:var(--bk);margin-bottom:16px}
+.tk-info{display:flex;gap:14px}
+.tk-photo{width:78px;height:94px;background:#f0f0f0;border:2px solid #ddd; display:flex;align-items:center;justify-content:center;font-size:46px;flex-shrink:0}
+.tk-flds{flex:1}
+.tr{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ebebeb; padding:7px 0;font-size:12px}
+.tk{font-weight:900;color:#666;min-width:44px;font-size:11px}
+.tv{font-weight:700;color:var(--bk)}
+.tk-bc{margin:14px 0 6px;height:40px; background:repeating-linear-gradient(90deg, #000 0,#000 2px,#fff 2px,#fff 4px, #000 4px,#000 8px,#fff 8px,#fff 10px, #000 10px,#000 11px,#fff 11px,#fff 15px)}
+.tk-num{font-family:'Black Han Sans',sans-serif;font-size:16px; letter-spacing:5px;color:var(--bk);text-align:center;margin-bottom:8px}
+.tk-stamp-z{position:absolute;right:18px;bottom:24px; width:68px;height:68px;border:2px dashed #ccc;border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:9px;color:#bbb;font-weight:900;text-align:center;line-height:1.4;letter-spacing:.05em}
+.tk-foot{background:#f7f7f7;border-top:2px solid #ebebeb;padding:10px 20px; font-size:10px;color:#aaa;font-weight:700;letter-spacing:.1em}
+.sdots{display:flex;gap:7px;align-items:center}
+.sd{width:26px;height:4px;border-radius:2px;background:var(--g3);transition:background .2s}
+.sd.done{background:var(--or)}.sd.cur{background:var(--wh)}
+
+/* ══════════════════════════════════
+   S3 — SIMULATION (100% 꽉 채우기 패치 적용)
+══════════════════════════════════ */
+#s3{padding-top:48px;background:var(--bk);overflow:hidden;justify-content:flex-start}
+.sim-tb{width:100%;background:var(--g1);border-bottom:2px solid var(--or); display:flex;align-items:center;gap:10px;padding:8px 14px;flex-shrink:0; position:relative; z-index:40;}
+.sim-badge{background:var(--or);color:var(--wh); font-size:10px;font-weight:900;padding:3px 8px;letter-spacing:.1em}
+.sim-name{font-size:12px;font-weight:900;letter-spacing:.05em}
+.sim-clk{margin-left:auto;font-family:'Black Han Sans',sans-serif; font-size:22px;color:var(--ye);font-variant-numeric:tabular-nums}
+
+/* 💡 화면 꽉 채우기 & 사이드바 플로팅 처리 */
+.sim-body{display:flex;align-items:stretch;justify-content:center; flex:1;width:100%;padding:0;gap:0;position:relative}
+
+/* 폰 컨테이너 100% 확장에 따른 배경화면 조작 */
+.phone{width:100%;height:100%;aspect-ratio:auto; background:var(--g1);border:none;border-radius:0; position:relative;overflow:hidden;flex-shrink:0;box-shadow:none;}
+.notch{display:none;} /* 외부 목업 사용 시 노치 숨김 */
+
+/* 좌/우 사이드바를 폰 화면 내부 사이드에 예쁘게 띄우기 */
+.ab-col{display:flex;flex-direction:column;gap:8px;align-items:center; position:absolute; left:12px; top:45%; transform:translateY(-50%); z-index:30;}
+.sw-col{display:flex;flex-direction:column;gap:10px;align-items:center; position:absolute; right:12px; top:45%; transform:translateY(-50%); z-index:30;}
+
+.ab-item{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ab-tr{width:7px;height:54px;background:rgba(255,255,255,0.15);border-radius:4px; overflow:hidden;display:flex;align-items:flex-end}
+.ab-fl{width:100%;border-radius:4px;background:var(--or);transition:height .6s cubic-bezier(.4,2,.6,1)}
+.ab-lb{font-size:8px;color:var(--wh);font-weight:700;text-shadow:0 1px 2px #000;}
+
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(0,0,0,0.5);border-radius:8px;padding:6px;width:38px;}
+.sw-ic{font-size:16px}
+.sw-v{font-family:'Black Han Sans',sans-serif;font-size:14px;color:var(--ye)}
+.sw-l{font-size:8px;color:var(--wh);font-weight:700;}
+
+.pscene{position:absolute;inset:0;display:flex;flex-direction:column; align-items:center;justify-content:center;gap:10px;padding:20px 45px; text-align:center;transition:background .6s ease}
+.p-em{font-size:52px;animation:popIn .4s cubic-bezier(.22,1,.36,1)}
+@keyframes popIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.p-ttl{font-family:'Black Han Sans',sans-serif;font-size:18px;color:var(--wh);line-height:1.3}
+.p-bod{font-size:12px;color:#ccc;line-height:1.5}
+.pprog{position:absolute;bottom:0;left:0;height:4px;background:var(--or);transition:width .1s linear; z-index:40;}
+.ptick{position:absolute;bottom:18px;left:10px;right:10px; background:rgba(0,0,0,.8);border-left:3px solid var(--or); padding:6px 10px;font-size:11px;font-weight:700;line-height:1.5; z-index:40;}
+.qover{position:absolute;inset:0;background:rgba(0,0,0,.93); display:flex;flex-direction:column;align-items:center;justify-content:center; gap:8px;padding:14px 45px;opacity:0;pointer-events:none; transition:opacity .3s ease;z-index:50;}
+.qover.on{opacity:1;pointer-events:all}
+.q-tag{background:var(--re);color:var(--wh); font-size:10px;font-weight:900;padding:3px 10px;letter-spacing:.2em; border-radius:4px;}
+.q-q{font-family:'Black Han Sans',sans-serif;font-size:15px; color:var(--wh);text-align:center;line-height:1.5;white-space:pre-line; margin-bottom:10px;}
+.q-opts{display:flex;flex-direction:column;gap:6px;width:100%}
+.qo{background:var(--g2);border:2px solid var(--g3);color:var(--wh); font-size:12px;font-weight:700;padding:12px 14px;cursor:pointer; text-align:left;transition:border-color .12s,color .12s;line-height:1.4; border-radius:6px;}
+.qo:hover{border-color:var(--or);color:var(--or)}
+.qo.right{border-color:var(--gr);color:var(--gr);background:rgba(0,230,118,.06)}
+.qo.wrong{border-color:var(--re);color:var(--re);background:rgba(255,85,72,.06)}
+.qo:disabled{cursor:not-allowed}
+.qo:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+.tip-box{width:100%;background:rgba(255,109,18,.07);border-left:3px solid var(--or); padding:10px 12px;font-size:11px;color:#ccc;line-height:1.5; opacity:0;transition:opacity .3s ease;margin-top:5px; border-radius:4px;}
+.tip-box.on{opacity:1}
+.cpop{position:absolute;top:25%;left:50%;transform:translateX(-50%); font-family:'Black Han Sans',sans-serif;font-size:32px;color:var(--ye); pointer-events:none;z-index:60;opacity:0;white-space:nowrap; text-shadow:0 4px 10px rgba(0,0,0,0.8);}
+.cpop.show{animation:comboPop .65s ease forwards}
+@keyframes comboPop{ 0%{opacity:0;transform:translateX(-50%) scale(.4)} 35%{opacity:1;transform:translateX(-50%) scale(1.25)} 65%{opacity:1;transform:translateX(-50%) scale(1)} 100%{opacity:0;transform:translateX(-50%) translateY(-28px) scale(.8)}}
+
+/* ══════════════════════════════════
+   S4 — RESULT
+══════════════════════════════════ */
+#s4{padding-top:48px;background:var(--bk)}
+.res-wrap{width:100%;max-width:420px;padding:20px 16px 70px; display:flex;flex-direction:column;gap:16px}
+.res-top{display:flex;justify-content:space-between;align-items:center; border-bottom:2px solid var(--g2);padding-bottom:12px}
+.r-logo{background:var(--or);color:var(--wh); font-family:'Black Han Sans',sans-serif;font-size:15px;padding:4px 12px}
+.r-date{font-size:11px;color:var(--g4);font-weight:700}
+.score-hero{text-align:center}
+.score-ey{font-size:10px;font-weight:900;letter-spacing:.3em;color:var(--or);text-transform:uppercase}
+.score-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0}
+.score-n{font-family:'Black Han Sans',sans-serif;font-size:86px;line-height:1;color:var(--wh)}
+.grade-wrap{display:flex;flex-direction:column;align-items:center}
+.grade-hex{background:var(--or);font-family:'Black Han Sans',sans-serif; font-size:28px;color:var(--wh);width:56px;height:56px; clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); display:flex;align-items:center;justify-content:center}
+.grade-lb{font-size:9px;font-weight:900;color:var(--or);margin-top:4px;letter-spacing:.1em}
+.score-desc{font-size:12px;color:var(--mt);font-weight:700}
+.stamp-a{display:flex;justify-content:center}
+.stamp-ring{width:130px;height:130px;border:5px solid var(--or);border-radius:50%; display:flex;flex-direction:column;align-items:center;justify-content:center; animation:stampDrop .55s cubic-bezier(.36,.07,.19,.97) both;position:relative}
+.stamp-ring::before{content:'';position:absolute;inset:7px; border:1.5px solid rgba(255,109,18,.3);border-radius:50%}
+@keyframes stampDrop{ 0%{opacity:0;transform:scale(2.6) rotate(-12deg)} 55%{opacity:1;transform:scale(.91) rotate(5deg)} 78%{transform:scale(1.05) rotate(-2deg)} 100%{transform:scale(1) rotate(0)}}
+.stamp-tx{font-family:'Black Han Sans',sans-serif;font-size:36px;color:var(--or);line-height:1}
+.stamp-sb{font-size:9px;color:var(--or);font-weight:900;letter-spacing:.2em}
+.blk{width:100%}
+.blk-lb{font-size:10px;font-weight:900;letter-spacing:.2em;color:var(--g4); text-transform:uppercase;border-top:1px solid var(--g2);padding-top:12px;margin-bottom:10px}
+.breakdown{display:flex;flex-direction:column;gap:6px}
+.bk-row{display:flex;align-items:center;gap:10px}
+.bk-lb{font-size:11px;font-weight:700;color:var(--mt);min-width:60px}
+.bk-bar-tr{flex:1;height:6px;background:var(--g2);border-radius:3px;overflow:hidden}
+.bk-bar-fl{height:100%;border-radius:3px;background:var(--or);transition:width .8s cubic-bezier(.4,2,.6,1)}
+.bk-val{font-size:11px;font-weight:900;color:var(--ye);min-width:28px;text-align:right}
+.radar-c{display:flex;justify-content:center}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:flex;align-items:center;gap:5px;background:var(--g2); border:1px solid var(--g3);padding:7px 10px;font-size:11px;font-weight:700;color:var(--mt)}
+.badge.on{border-color:var(--or);color:var(--or)}
+.review-list{display:flex;flex-direction:column;gap:8px}
+.rv{background:var(--g2);border-left:3px solid var(--g3);padding:10px 12px}
+.rv.ok{border-color:var(--gr)}.rv.ng{border-color:var(--re)}
+.rv-q{font-size:11px;font-weight:700;color:var(--wh);margin-bottom:4px;line-height:1.4}
+.rv-a{font-size:10px;color:var(--mt);line-height:1.4}
+.rv-a b{color:var(--gr)}
+.reward-card{display:flex;align-items:center;gap:14px; background:var(--g1);border:2px solid var(--or);padding:16px}
+.rew-ic{font-size:40px}
+.rew-info h3{font-family:'Black Han Sans',sans-serif;font-size:17px;color:var(--or)}
+.rew-info p{font-size:11px;color:var(--mt);margin-top:3px;line-height:1.5}
+.act-row{display:flex;gap:8px}
+.btn-gh{flex:1;background:transparent;border:2px solid var(--or);color:var(--or); font-family:'Black Han Sans',sans-serif;font-size:14px;padding:13px; cursor:pointer;letter-spacing:.05em;transition:background .15s,color .15s}
+.btn-gh:hover{background:var(--or);color:var(--wh)}
+.btn-gh.fill{background:var(--or);color:var(--wh)}
+.btn-gh:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.wfull{width:100%} .mw420{max-width:420px;width:100%}
+</style>
+</head>
+<body>
+<div id="sra" aria-live="polite" aria-atomic="true"></div>
+
+<div id="tb" aria-hidden="true">
+  <div class="ld"></div>
+  <span>LIVE · 2026 전국 알바 능력 고사</span>
+  <span id="tb-ct">🔥 4,312명 응시 중</span>
+</div>
+
+<section id="s0" class="scr on" role="main" aria-label="메인 인트로">
+<div class="i-wrap">
+  <div class="i-logo">알바몬</div>
+  <div class="i-yr">2026</div>
+  <h1 class="i-ttl">전국 알바<br>능력 고사</h1>
+  <p class="i-sub">National Alba Competency Test</p>
+
+  <div class="stat-strip" aria-label="실시간 현황">
+    <div class="sc"><div class="sn" id="s0-live">4,312</div><div class="sl">현재 응시자</div></div>
+    <div class="sc"><div class="sn">4개</div><div class="sl">업종 시뮬</div></div>
+    <div class="sc"><div class="sn">1등급</div><div class="sl">공식 인증</div></div>
+  </div>
+
+  <div class="ht">
+    #알바는전문직 &nbsp;#나의시급증명<br>#1등급알바몬 &nbsp;#모의고사가스펙이되다
+  </div>
+
+  <button class="cta" onclick="go(1)">응시 시작하기 →</button>
+</div>
+<div class="corner" aria-hidden="true">
+  <div class="cl" style="width:80px"></div>
+  <div class="cl" style="width:52px"></div>
+  <div class="cl" style="width:28px"></div>
+</div>
+</section>
+
+<section id="s1" class="scr" role="region" aria-label="업종 선택">
+<div class="sec-hd mw420">
+  <h2 class="sec-ttl">업종을<br>선택하세요</h2>
+  <span class="sec-step">STEP 01 / 03</span>
+</div>
+
+<div class="genre-grid mw420" role="list">
+  <button class="gc" data-g="cafe" role="listitem" onclick="selGenre(this,'cafe')" aria-label="카페·F&B 선택">
+    <div class="gc-top"></div><span class="gc-em">☕</span>
+    <div class="gc-name">카페·F&amp;B</div><div class="gc-desc">음료 제조 · 포스 운영<br>고객 응대</div>
+    <div class="diff mid">NORMAL</div>
+    <div class="qp"><span class="qp-tag">포스 오류</span><span class="qp-tag">진상 손님</span><span class="qp-tag">마감 처리</span></div>
+  </button>
+  <button class="gc" data-g="retail" role="listitem" onclick="selGenre(this,'retail')" aria-label="편의점·리테일 선택">
+    <div class="gc-top"></div><span class="gc-em">🏪</span>
+    <div class="gc-name">편의점·리테일</div><div class="gc-desc">재고 관리 · 계산<br>야간 운영</div>
+    <div class="diff easy">EASY</div>
+    <div class="qp"><span class="qp-tag">미성년 담배</span><span class="qp-tag">도난 의심</span><span class="qp-tag">재고 오류</span></div>
+  </button>
+  <button class="gc" data-g="food" role="listitem" onclick="selGenre(this,'food')" aria-label="음식점·홀서빙 선택">
+    <div class="gc-top"></div><span class="gc-em">🍜</span>
+    <div class="gc-name">음식점·홀서빙</div><div class="gc-desc">테이블 관리 · 주문<br>돌발 대처</div>
+    <div class="diff hard">HARD</div>
+    <div class="qp"><span class="qp-tag">음식 이물질</span><span class="qp-tag">예약 충돌</span><span class="qp-tag">무한리필 분쟁</span></div>
+  </button>
+  <button class="gc" data-g="delivery" role="listitem" onclick="selGenre(this,'delivery')" aria-label="배달·물류 선택">
+    <div class="gc-top"></div><span class="gc-em">📦</span>
+    <div class="gc-name">배달·물류</div><div class="gc-desc">경로 최적화 · 안전<br>고객 CS</div>
+    <div class="diff mid">NORMAL</div>
+    <div class="qp"><span class="qp-tag">음식 쏟음</span><span class="qp-tag">주소 오류</span><span class="qp-tag">교통 위반</span></div>
+  </button>
+</div>
+<div class="bbar"><button class="cta" id="gnext" onclick="go(2)" disabled style="font-size:15px;padding:12px 36px;opacity:.3;transition:opacity .2s">수험표 발급받기 →</button></div>
+</section>
+
+<section id="s2" class="scr" role="region" aria-label="수험표 발급">
+<div class="tk-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="tk-lbl">Official Admission Ticket</span>
+    <div class="sdots" aria-label="진행 2단계"><div class="sd done"></div><div class="sd done"></div><div class="sd cur"></div><div class="sd"></div></div>
+  </div>
+  <article class="ticket" aria-label="수험표">
+    <div class="tk-stripe"></div>
+    <div class="tk-body">
+      <div class="tk-off">ALBAMON OFFICIAL · 2026</div>
+      <h2 class="tk-main">2026 전국<br>알바 능력 고사</h2>
+      <div class="tk-info">
+        <div class="tk-photo" role="img" aria-label="응시자 사진">👦</div>
+        <div class="tk-flds">
+          <div class="tr"><span class="tk">이름</span><span class="tv">예비 알바생</span></div>
+          <div class="tr"><span class="tk">시험일</span><span class="tv" id="tk-date">2026.03.23</span></div>
+          <div class="tr"><span class="tk">업종</span><span class="tv" id="tk-genre">카페·F&amp;B</span></div>
+          <div class="tr"><span class="tk">번호</span><span class="tv">2026-AF-0001</span></div>
+        </div>
+      </div>
+      <div class="tk-bc" role="img" aria-label="바코드"></div>
+      <div class="tk-num">2026 — 0001 — AF</div>
+      <div class="tk-stamp-z" aria-label="등급 미확인">등급<br>미확인</div>
+    </div>
+    <div class="tk-foot">알바몬이 보증하는 공식 능력 검정 · ALBAMON CERTIFIED</div>
+  </article>
+  <button class="cta wfull" onclick="go(3)" style="font-size:16px;padding:14px;clip-path:none">시험 시작하기 →</button>
+</div>
+</section>
+
+<section id="s3" class="scr" role="region" aria-label="실전 시뮬레이션">
+
+<div class="sim-tb">
+  <div class="sim-badge">LIVE SIM</div>
+  <div class="sim-name" id="sim-name">카페 실전 시뮬레이션</div>
+  <div class="sim-clk" id="sim-clk" aria-live="off">Q 1 / 3</div>
+</div>
+
+<div class="sim-body">
+
+  <div class="ab-col" aria-hidden="true">
+    <div class="ab-item"><div class="ab-tr"><div class="ab-fl" id="ab1" style="height:70%"></div></div><div class="ab-lb">판단</div></div>
+    <div class="ab-item"><div class="ab-tr"><div class="ab-fl" id="ab2" style="height:50%;background:var(--ye)"></div></div><div class="ab-lb">친절</div></div>
+    <div class="ab-item"><div class="ab-tr"><div class="ab-fl" id="ab3" style="height:40%;background:var(--re)"></div></div><div class="ab-lb">위기</div></div>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+    <div class="pscene" id="pscene" style="background:#08081a">
+      <div class="p-em" id="p-em">☕</div>
+      <div class="p-ttl" id="p-ttl">카페 오픈 준비 중</div>
+      <div class="p-bod" id="p-bod">오전 9시. 당신의 첫 알바 시작.</div>
+    </div>
+    <div class="pprog" id="pprog" style="width:0%"></div>
+    <div class="ptick" id="ptick">📍 상황 1/3 · 평일 오전, 오픈 준비</div>
+    <div class="qover" id="qover" role="dialog" aria-modal="true" aria-labelledby="qq">
+      <div class="q-tag">⚡ 돌발 상황 발생!</div>
+      <p class="q-q" id="qq"></p>
+      <div class="q-opts" id="q-opts"></div>
+      <div class="tip-box" id="tip-box"></div>
+    </div>
+    <div class="cpop" id="cpop" aria-hidden="true"></div>
+  </div>
+
+  <div class="sw-col" aria-hidden="true">
+    <div class="sw"><div class="sw-ic">⭐</div><div class="sw-v" id="sw-sc">0</div><div class="sw-l">점수</div></div>
+    <div class="sw"><div class="sw-ic">⚡</div><div class="sw-v" id="sw-cb">0</div><div class="sw-l">콤보</div></div>
+    <div class="sw"><div class="sw-ic">❤️</div><div class="sw-v" id="sw-hp">3</div><div class="sw-l">HP</div></div>
+  </div>
+</div>
+</section>
+
+<section id="s4" class="scr" role="region" aria-label="시험 결과">
+<div class="res-wrap">
+  <div class="res-top"><div class="r-logo">알바몬</div><div class="r-date" id="r-date">2026.03.23 발급</div></div>
+  <div class="score-hero">
+    <div class="score-ey">FINAL SCORE</div>
+    <div class="score-row" aria-label="최종 점수와 등급">
+      <div class="score-n" id="r-sc">87</div>
+      <div class="grade-wrap"><div class="grade-hex" id="r-gr">1</div><div class="grade-lb">등급</div></div>
+    </div>
+    <div class="score-desc" id="r-desc">상위 12% · 카페 분야 1등급 달성!</div>
+  </div>
+  <div class="stamp-a" aria-label="인증 도장 획득">
+    <div class="stamp-ring" id="stamp"><div class="stamp-tx" id="stamp-tx">1등급</div><div class="stamp-sb">CERTIFIED</div></div>
+  </div>
+  <div class="blk"><div class="blk-lb">능력치 상세</div><div class="breakdown" id="bk-list"></div></div>
+  <div class="blk">
+    <div class="blk-lb">나의 알바 스탯</div>
+    <div class="radar-c">
+      <svg viewBox="0 0 200 180" width="190" height="170" aria-label="오각형 레이더 차트">
+        <polygon points="100,18 162,58 140,138 60,138 38,58" fill="none" stroke="#252525" stroke-width="1.5"/>
+        <polygon points="100,38 146,67 128,118 72,118 54,67" fill="none" stroke="#252525" stroke-width="1.5"/>
+        <polygon points="100,58 130,76 116,98  84,98  70,76" fill="none" stroke="#252525" stroke-width="1.5"/>
+        <line x1="100" y1="18" x2="100" y2="148" stroke="#252525" stroke-width=".8"/>
+        <line x1="100" y1="88" x2="162" y2="58" stroke="#252525" stroke-width=".8"/>
+        <line x1="100" y1="88" x2="140" y2="138" stroke="#252525" stroke-width=".8"/>
+        <line x1="100" y1="88" x2="60"  y2="138" stroke="#252525" stroke-width=".8"/>
+        <line x1="100" y1="88" x2="38"  y2="58"  stroke="#252525" stroke-width=".8"/>
+        <polygon id="rad-poly" points="100,24 156,61 136,132 64,132 44,61" fill="rgba(255,109,18,.22)" stroke="#ff6d12" stroke-width="2"/>
+        <circle cx="100" cy="24"  r="3.5" fill="#ff6d12"/> <circle cx="156" cy="61"  r="3.5" fill="#ff6d12"/> <circle cx="136" cy="132" r="3.5" fill="#ff6d12"/> <circle cx="64"  cy="132" r="3.5" fill="#ff6d12"/> <circle cx="44"  cy="61"  r="3.5" fill="#ff6d12"/>
+        <text x="100" y="12"  text-anchor="middle" fill="#666" font-size="9" font-weight="700">판단력</text> <text x="170" y="60"  text-anchor="start"  fill="#666" font-size="9" font-weight="700">친절도</text> <text x="144" y="150" text-anchor="middle" fill="#666" font-size="9" font-weight="700">위기대처</text> <text x="56"  y="150" text-anchor="middle" fill="#666" font-size="9" font-weight="700">커뮤니케이션</text> <text x="28"  y="60"  text-anchor="end"    fill="#666" font-size="9" font-weight="700">시간관리</text>
+      </svg>
+    </div>
+  </div>
+  <div class="blk"><div class="blk-lb">퀴즈 복기</div><div class="review-list" id="rv-list"></div></div>
+  <div class="blk"><div class="blk-lb">획득 뱃지 · 이력서 자동 연동</div><div class="badge-row" id="badge-row"></div></div>
+  <div class="blk">
+    <div class="blk-lb">실전 리워드</div>
+    <div class="reward-card">
+      <div class="rew-ic">🎁</div>
+      <div class="rew-info">
+        <h3>기프티콘 획득!</h3>
+        <p id="rew-p">스타벅스 아메리카노 1잔<br>당신의 땀 = <strong style="color:var(--ye)">4,700원</strong> 시급 가치</p>
+      </div>
+    </div>
+  </div>
+  <div class="act-row">
+    <button class="btn-gh" onclick="shareResult()">공유 📤</button>
+    <button class="btn-gh fill" onclick="go(0)">이력서 등록 →</button>
+  </div>
+</div>
+</section>
+
+<script>
+/* ═══════════════════════════
+   DATA
+═══════════════════════════ */
+const GENRE_DATA = {
+  cafe: {
+    name:'카페·F&B', simName:'카페 실전 시뮬레이션', reward:'스타벅스 아메리카노 1잔', badges:['☕ 카페 1등급','😊 친절왕','⚡ 위기대처 달인','🔒 F&B 마스터'],
+    scenes:[ {em:'☕',ttl:'카페 오픈 준비',bod:'오전 9시. 첫 알바 시작.',bg:'#08081a',tick:'📍 상황 1/3 · 평일 오전, 오픈 준비'}, {em:'🛎️',ttl:'점심 피크타임!', bod:'주문이 쏟아진다.',bg:'#0d0800',tick:'📍 상황 2/3 · 피크 타임 돌입'}, {em:'🧹',ttl:'마감 청소', bod:'오늘 하루 버텼다!',bg:'#06000d',tick:'📍 상황 3/3 · 마감 정리 중'} ],
+    quizzes:[
+      { at:30, em:'😰', ttl:'돌발 상황!', bg:'#130300', q:'포스기가 갑자기 오류났습니다.\\n손님이 줄을 서고 있어요. 어떻게 할까요?', tip:'✅ 고객 대기 시간이 길어질수록 불만이 커집니다. 즉시 양해를 구하고 매니저에게 보고하는 것이 최선의 대응입니다.', opts:[ {t:'🙏 손님께 양해 구하고 즉시 매니저에게 보고',ok:true}, {t:'💻 혼자 해결하려고 계속 버튼을 눌러본다',ok:false}, {t:'😶 손님을 무시하고 포스기만 바라본다',ok:false}, {t:'📱 핸드폰으로 검색해 직접 고쳐본다',ok:false} ]},
+      { at:62, em:'😡', ttl:'진상 손님 등장', bg:'#130005', q:'"이거 라떼 맞아요? 완전 맹탕이잖아요!"\\n항의하는 손님, 어떻게 대처하나요?', tip:'✅ 고객의 감정을 우선 수용하고, 빠른 재제공이 최선입니다. 변명은 불만을 키웁니다.', opts:[ {t:'😊 죄송합니다, 바로 다시 만들어 드리겠습니다',ok:true}, {t:'💬 저는 레시피대로 만들었는데요…',ok:false}, {t:'🤷 원래 이렇게 나오는 거예요',ok:false}, {t:'👀 매니저 나올 때까지 침묵한다',ok:false} ]},
+      { at:88, em:'🕐', ttl:'마감 5분 전!', bg:'#00130a', q:'마감 5분 전, 새 손님이 들어왔습니다.\\n어떻게 안내할까요?', tip:'✅ 영업 종료를 정중히 고지하되, 불쾌감을 주지 않는 것이 핵심입니다.', opts:[ {t:'🙂 정중히 마감 안내 후 정리를 계속한다',ok:true}, {t:'🚪 문을 잠가버린다',ok:false}, {t:'💨 서둘러 주문받고 빠르게 처리한다',ok:false}, {t:'🙄 못 본 척 청소한다',ok:false} ]}
+    ]
+  },
+  retail: {
+    name:'편의점·리테일', simName:'편의점 실전 시뮬레이션', reward:'GS25 상품권 5,000원', badges:['🏪 편의점 1등급','🔒 야간 수호자','📋 재고 달인','🔒 리테일 마스터'],
+    scenes:[ {em:'🌅',ttl:'오픈 준비', bod:'아침 7시, 편의점 셔터를 올린다.',bg:'#0a0a08',tick:'📍 상황 1/3 · 오픈 점검'}, {em:'🏃',ttl:'점심 러시', bod:'계산대 앞 줄이 늘어선다.',bg:'#0d0a00',tick:'📍 상황 2/3 · 점심 러시'}, {em:'🌙',ttl:'야간 근무 중', bod:'새벽 2시, 가게에 혼자다.',bg:'#08080d',tick:'📍 상황 3/3 · 야간 단독 근무'} ],
+    quizzes:[
+      { at:30, em:'🚬', ttl:'미성년자 의심!', bg:'#130a00', q:'담배를 사러 온 손님이 미성년자인지\\n애매합니다. 어떻게 해야 할까요?', tip:'✅ 담배·주류는 반드시 신분증 확인이 의무입니다. 의심되면 무조건 확인, 미성년자면 판매 거부해야 합니다.', opts:[ {t:'🪪 신분증을 정중하게 요청한다',ok:true}, {t:'🤷 어려 보여도 그냥 판매한다',ok:false}, {t:'👀 눈치껏 파악하고 넘어간다',ok:false}, {t:'💬 "몇 살이에요?" 구두로만 확인한다',ok:false} ]},
+      { at:62, em:'👀', ttl:'도난 의심 상황!', bg:'#130005', q:'손님이 물건을 주머니에 넣는 것 같습니다.\\nCCTV에 잡혔는데, 어떻게 할까요?', tip:'✅ 직접적인 제지나 공개적 지목은 분쟁으로 이어질 수 있습니다. 매니저·점장에게 즉시 보고가 원칙입니다.', opts:[ {t:'📞 즉시 점장·매니저에게 상황을 보고한다',ok:true}, {t:'🗣️ 매장 전체에 들리게 경고 방송을 한다',ok:false}, {t:'🏃 직접 잡으러 뛰어간다',ok:false}, {t:'🙈 못 본 척 그냥 둔다',ok:false} ]},
+      { at:88, em:'📦', ttl:'재고 수량 오류!', bg:'#000d13', q:'마감 재고 정리 중 수량이 시스템과\\n3개 차이납니다. 어떻게 처리하나요?', tip:'✅ 임의 수정은 금물입니다. 정확히 기록하고 관리자에게 보고하여 공식 처리를 받아야 합니다.', opts:[ {t:'📝 정확히 기록하고 점장에게 보고한다',ok:true}, {t:'✏️ 숫자를 맞게 임의로 수정한다',ok:false}, {t:'🤞 내일 다시 확인하면 맞겠지',ok:false}, {t:'🗑️ 오차는 그냥 무시하고 제출한다',ok:false} ]}
+    ]
+  },
+  food: {
+    name:'음식점·홀서빙', simName:'홀서빙 실전 시뮬레이션', reward:'배달의민족 쿠폰 5,000원', badges:['🍜 홀서빙 1등급','🔥 위기대처 달인','🎯 정확도 MAX','🔒 F&B 그랜드마스터'],
+    scenes:[ {em:'🍽️',ttl:'홀 세팅 완료', bod:'오후 5시, 저녁 영업 시작.',bg:'#0d0800',tick:'📍 상황 1/3 · 저녁 영업 오픈'}, {em:'🏃',ttl:'테이블 풀 착석!', bod:'모든 자리가 찼다. 정신 차려!',bg:'#13050000',tick:'📍 상황 2/3 · 피크타임 만석'}, {em:'🥺',ttl:'불만 손님 발생', bod:'테이블 3번 표정이 심상치 않다.',bg:'#13000500',tick:'📍 상황 3/3 · 컴플레인 대응'} ],
+    quizzes:[
+      { at:30, em:'🐛', ttl:'이물질 발견!', bg:'#131000', q:'손님이 음식에서 이물질이 나왔다고\\n강하게 항의하고 있습니다.', tip:'✅ 이물질 컴플레인은 즉각 사과와 교체가 우선입니다. 진위 여부 판단은 나중에, 고객 감정 진정이 먼저입니다.', opts:[ {t:'🙇 즉시 사과하고 새 음식으로 교체한다',ok:true}, {t:'🔍 "정말요?" 하며 직접 확인한다',ok:false}, {t:'💬 "저희 주방은 위생적이에요"라고 설명한다',ok:false}, {t:'🤷 "다른 테이블은 괜찮은데요"라고 한다',ok:false} ]},
+      { at:62, em:'📋', ttl:'예약 충돌 발생!', bg:'#130005', q:'예약 손님 두 팀이 같은 테이블을\\n요구하고 있습니다. 어떻게 할까요?', tip:'✅ 두 손님 모두에게 불편 사과 후, 대안 테이블을 빠르게 제시하는 것이 핵심입니다. 한쪽 편을 들면 안 됩니다.', opts:[ {t:'🙏 양측에 사과 후 대안 테이블을 빠르게 제안',ok:true}, {t:'🕐 먼저 온 손님에게 무조건 자리를 준다',ok:false}, {t:'📱 점장에게 전화해서 결정을 미룬다',ok:false}, {t:'✌️ 가위바위보로 결정하자고 한다',ok:false} ]},
+      { at:88, em:'♾️', ttl:'무한리필 분쟁!', bg:'#08130d', q:'무한리필 메뉴인데 손님이 포장해서\\n가져가겠다고 합니다.', tip:'✅ 무한리필은 매장 내 취식이 기본 조건입니다. 정중하지만 명확하게 규정을 안내해야 합니다.', opts:[ {t:'📌 매장 취식 조건임을 정중히 안내한다',ok:true}, {t:'😅 눈치껏 그냥 포장해 드린다',ok:false}, {t:'🗣️ 큰소리로 안 된다고 거절한다',ok:false}, {t:'🤔 점장한테 물어보고 오겠다며 자리를 피한다',ok:false} ]}
+    ]
+  },
+  delivery: {
+    name:'배달·물류', simName:'배달 실전 시뮬레이션', reward:'쿠팡이츠 할인쿠폰 3,000원', badges:['📦 배달 1등급','🏎️ 안전운행상','📍 길잡이 달인','🔒 물류 마스터'],
+    scenes:[ {em:'🛵',ttl:'첫 배달 출발!', bod:'오후 6시, 첫 픽업 완료.',bg:'#080a0d',tick:'📍 상황 1/3 · 첫 배달 출발'}, {em:'🗺️',ttl:'경로 막힘!', bod:'공사로 길이 막혔다.',bg:'#0d0a00',tick:'📍 상황 2/3 · 경로 변경 필요'}, {em:'📞',ttl:'고객 연락!', bod:'손님이 전화를 했다.',bg:'#00080d',tick:'📍 상황 3/3 · CS 대응'} ],
+    quizzes:[
+      { at:30, em:'💧', ttl:'음식이 쏟아졌다!', bg:'#131000', q:'배달 중 음식이 일부 쏟아진 것을\\n발견했습니다. 어떻게 할까요?', tip:'✅ 쏟아진 음식을 그냥 배달하면 고객 불만과 환불 요청으로 이어집니다. 즉시 고객·업체에 상황을 알려야 합니다.', opts:[ {t:'📞 즉시 업체와 고객에게 상황을 알린다',ok:true}, {t:'🤞 모르겠지 하고 그냥 배달한다',ok:false}, {t:'🗑️ 음식을 버리고 배달 취소 처리한다',ok:false}, {t:'😅 쏟아진 부분만 정리하고 그냥 간다',ok:false} ]},
+      { at:62, em:'🗺️', ttl:'주소 오류 발견!', bg:'#000813', q:'고객이 보낸 주소로 가니 건물이\\n없습니다. 어떻게 대처할까요?', tip:'✅ 주소 오류는 흔한 상황입니다. 고객에게 바로 연락해서 정확한 위치를 확인하는 것이 가장 빠른 해결책입니다.', opts:[ {t:'📱 고객에게 전화해 정확한 위치를 확인한다',ok:true}, {t:'🙁 배달 불가로 처리하고 돌아간다',ok:false}, {t:'🚶 주변을 헤매며 혼자 찾아본다',ok:false}, {t:'📦 아무 건물 앞에나 놓고 사진 찍는다',ok:false} ]},
+      { at:88, em:'🚦', ttl:'신호 위반 압박!', bg:'#13000a', q:'배달이 10분 지연됩니다. 빨간 신호인데\\n지나쳐도 될까요?', tip:'✅ 배달 지연보다 교통법규 위반이 훨씬 큰 문제입니다. 안전이 최우선이며, 지연 상황은 고객에게 알리면 됩니다.', opts:[ {t:'🛑 신호를 지키고 지연 사실을 고객에게 알린다',ok:true}, {t:'💨 빨리 가야 하니까 그냥 달린다',ok:false}, {t:'🤫 조금만 무시해도 괜찮겠지',ok:false}, {t:'🛵 인도로 올라가서 빠르게 간다',ok:false} ]}
+    ]
+  }
+};
+
+/* ═══════════════════════════
+   STATE & LOGIC
+═══════════════════════════ */
+let genre = 'cafe', score = 0, combo = 0, hp = 3, abilities = {ab1:70,ab2:50,ab3:40}, quizIdx = 0, pct = 0, ticker = null, answerLog = [];
+function go(n) { document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on')); const t = document.getElementById('s'+n); t.classList.add('on'); ann(t.getAttribute('aria-label')); if(n===3) initSim(); if(n===4) buildResult(); }
+function ann(m){ const el=document.getElementById('sra'); el.textContent=''; requestAnimationFrame(()=>el.textContent=m); }
+function selGenre(btn,g){ document.querySelectorAll('.gc').forEach(c=>c.classList.remove('sel')); btn.classList.add('sel'); genre=g; const gd=GENRE_DATA[g]; document.getElementById('tk-genre').textContent=gd.name; document.getElementById('sim-name').textContent=gd.simName; const nb=document.getElementById('gnext'); nb.disabled=false; nb.style.opacity='1'; }
+function initSim(){ clearInterval(ticker); const gd=GENRE_DATA[genre]; pct=0; quizIdx=0; score=0; combo=0; hp=3; abilities={ab1:70,ab2:50,ab3:40}; answerLog=[]; updSide(); updAbs(); setScene(gd.scenes[0]); document.getElementById('pprog').style.width='0%'; document.getElementById('qover').classList.remove('on'); document.getElementById('sim-clk').textContent='Q 1 / 3'; ticker=setInterval(()=>{ pct=Math.min(pct+1,100); document.getElementById('pprog').style.width=pct+'%'; const sc=gd.scenes; if(pct<33) setScene(sc[0]); else if(pct<66) setScene(sc[1]); else setScene(sc[2]); const qz=gd.quizzes[quizIdx]; if(qz && pct>=qz.at){ clearInterval(ticker); showQuiz(qz); } if(pct>=100){ clearInterval(ticker); setTimeout(()=>go(4),500); } },90); }
+function setScene(s){ document.getElementById('p-em').textContent=s.em; document.getElementById('p-ttl').textContent=s.ttl; document.getElementById('p-bod').textContent=s.bod; document.getElementById('pscene').style.background=s.bg; document.getElementById('ptick').textContent=s.tick; }
+function showQuiz(qz){ const gd=GENRE_DATA[genre]; document.getElementById('p-em').textContent=qz.em; document.getElementById('p-ttl').textContent=qz.ttl; document.getElementById('pscene').style.background=qz.bg; document.getElementById('qq').textContent=qz.q; document.getElementById('sim-clk').textContent='Q '+(quizIdx+1)+' / 3'; const tipEl=document.getElementById('tip-box'); tipEl.textContent=qz.tip; tipEl.classList.remove('on'); const optsEl=document.getElementById('q-opts'); optsEl.innerHTML=''; qz.opts.forEach(opt=>{ const btn=document.createElement('button'); btn.className='qo'; btn.textContent=opt.t; btn.onclick=()=>answer(opt,btn,qz); optsEl.appendChild(btn); }); document.getElementById('qover').classList.add('on'); ann('돌발 상황 발생! 퀴즈에 답하세요.'); setTimeout(()=>optsEl.querySelector('.qo')?.focus(),120); }
+function answer(opt, btn, qz){ const all=document.querySelectorAll('.qo'); all.forEach(b=>b.disabled=true); answerLog.push({q:qz.q, tip:qz.tip, myAns:opt.t, correct:opt.ok}); if(opt.ok){ btn.classList.add('right'); score+=30+combo*5; combo++; abilities.ab1=Math.min(100,abilities.ab1+15); abilities.ab3=Math.min(100,abilities.ab3+10); if(combo>1) showCombo(); ann('정답!'+(combo>1?' '+combo+'연속 콤보!':'')); } else { btn.classList.add('wrong'); all.forEach((b,i)=>{ if(qz.opts[i]?.ok) b.classList.add('right'); }); hp=Math.max(0,hp-1); combo=0; abilities.ab2=Math.min(100,abilities.ab2+8); ann('오답입니다.'); } updSide(); updAbs(); setTimeout(()=>document.getElementById('tip-box').classList.add('on'),300); setTimeout(()=>{ document.getElementById('qover').classList.remove('on'); quizIdx++; const gd=GENRE_DATA[genre]; if(quizIdx>=gd.quizzes.length){ setTimeout(()=>go(4),500); } else { ticker=setInterval(()=>{ pct=Math.min(pct+1,100); document.getElementById('pprog').style.width=pct+'%'; const sc=gd.scenes; if(pct<33) setScene(sc[0]); else if(pct<66) setScene(sc[1]); else setScene(sc[2]); const qz2=gd.quizzes[quizIdx]; if(qz2&&pct>=qz2.at){clearInterval(ticker);showQuiz(qz2);} if(pct>=100){clearInterval(ticker);setTimeout(()=>go(4),500);} },90); } },2000); }
+function showCombo(){ const p=document.getElementById('cpop'); p.textContent='🔥 '+combo+' COMBO!'; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); }
+function updSide(){ document.getElementById('sw-sc').textContent=score; document.getElementById('sw-cb').textContent=combo; document.getElementById('sw-hp').textContent=hp>0?'❤️'.repeat(hp):'💀'; }
+function updAbs(){ document.getElementById('ab1').style.height=abilities.ab1+'%'; document.getElementById('ab2').style.height=abilities.ab2+'%'; document.getElementById('ab3').style.height=abilities.ab3+'%'; }
+function buildResult(){ const gd=GENRE_DATA[genre]; const final=Math.min(100,score+27); document.getElementById('r-sc').textContent=final; let grade,desc,pctStr; if(final>=85){grade='1';pctStr='상위 10%';desc=gd.name+' 분야 1등급 달성!';} else if(final>=70){grade='2';pctStr='상위 25%';desc=gd.name+' 분야 2등급 달성!';} else if(final>=55){grade='3';pctStr='상위 45%';desc=gd.name+' 분야 3등급 · 재도전해보세요!';} else{grade='4';pctStr='상위 65%';desc='꾸준히 연습하면 1등급도 가능해요!';} document.getElementById('r-gr').textContent=grade; document.getElementById('r-desc').textContent=pctStr+' · '+desc; document.getElementById('stamp-tx').textContent=grade+'등급'; const st=document.getElementById('stamp'); st.style.animation='none'; void st.offsetWidth; st.style.animation='stampDrop .55s cubic-bezier(.36,.07,.19,.97) both'; const bkItems=[ {lb:'판단력', val:abilities.ab1}, {lb:'친절도', val:abilities.ab2}, {lb:'위기대처',val:abilities.ab3}, {lb:'정확도', val:Math.min(100,40+score)}, {lb:'시간관리', val:Math.min(100,60+combo*5)} ]; const bkEl=document.getElementById('bk-list'); bkEl.innerHTML=''; bkItems.forEach(it=>{ bkEl.insertAdjacentHTML('beforeend', `<div class="bk-row"><span class="bk-lb">${it.lb}</span><div class="bk-bar-tr"><div class="bk-bar-fl" style="width:0%" data-val="${it.val}"></div></div><span class="bk-val">${it.val}</span></div>`); }); setTimeout(()=>{ document.querySelectorAll('.bk-bar-fl').forEach(b=>{ b.style.width=b.dataset.val+'%'; }); },200); const rvEl=document.getElementById('rv-list'); rvEl.innerHTML=''; answerLog.forEach((log,i)=>{ const cls=log.correct?'ok':'ng'; const icon=log.correct?'✅':'❌'; rvEl.insertAdjacentHTML('beforeend', `<div class="rv ${cls}"><div class="rv-q">${icon} Q${i+1}. ${log.q.replace(/\\n/,' ')}</div><div class="rv-a">${log.correct?'<b>정답 선택!</b>':'내 답: '+log.myAns}<br>${log.tip}</div></div>`); }); const br=document.getElementById('badge-row'); br.innerHTML=''; const correct=answerLog.filter(l=>l.correct).length; gd.badges.forEach((b,i)=>{ const earned=(i===0&&grade<='2')||(i===1&&combo>0)||(i===2&&correct>=2); const locked=b.startsWith('🔒'); br.insertAdjacentHTML('beforeend', `<div class="badge ${earned?'on':''}">${locked?b.replace('🔒 ','🔒 '):b}</div>`); }); document.getElementById('rew-p').innerHTML= gd.reward+'<br>당신의 땀 = <strong style="color:var(--ye)">4,700원</strong> 시급 가치'; ann('시험 완료! 결과를 확인하세요.'); }
+function shareResult(){ if(navigator.share){ navigator.share({title:'2026 전국 알바 능력 고사',text:'나는 알바 1등급! #알바몬 #1등급알바몬',url:location.href}); } else { alert('결과 링크가 복사되었습니다! 친구에게 공유해보세요 🎉'); } }
+let lv=4312; setInterval(()=>{ lv+=Math.floor(Math.random()*8)-3; const s=lv.toLocaleString(); document.getElementById('tb-ct').textContent='🔥 '+s+'명 응시 중'; document.getElementById('s0-live').textContent=s; },1900);
+const td=new Date(); const ds=td.getFullYear()+'.'+String(td.getMonth()+1).padStart(2,'0')+'.'+String(td.getDate()).padStart(2,'0'); document.getElementById('tk-date').textContent=ds; document.getElementById('r-date').textContent=ds+' 발급';
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('qover').classList.remove('on'); } });
+</script>
+</body>
+</html>
+    </textarea>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progress-bar');
+        let currentSlide = 0;
+
+        function updateSlides() {
+            slides.forEach((s, i) => {
+                if (i === currentSlide) s.classList.add('active');
+                else s.classList.remove('active');
+            });
+            progressBar.style.width = ((currentSlide + 1) / slides.length) * 100 + '%';
+        }
+
+        function moveSlide(dir) {
+            currentSlide += dir;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            updateSlides();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') moveSlide(1);
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+        });
+
+        // 폰 화면(iframe)을 마우스로 조작할 수 있도록 바깥 클릭만 넘어가게 처리
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('.mockup-wrapper')) return; 
+            if (e.clientX > window.innerWidth * 0.4) moveSlide(1);
+            else moveSlide(-1);
+        });
+
+        // 페이지 로드 시 텍스트에어리어에 보관된 사용자 원본 코드를 iframe에 안전하게 주입
+        document.addEventListener("DOMContentLoaded", () => {
+            const rawHtml = document.getElementById('user-raw-html').value;
+            const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+            document.getElementById('sim-iframe').src = URL.createObjectURL(blob);
+            updateSlides();
+        });
+    </script>
+</body>
+</html>
